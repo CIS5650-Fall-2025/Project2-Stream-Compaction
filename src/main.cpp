@@ -6,18 +6,25 @@
  * @copyright University of Pennsylvania
  */
 
-#include <cstdio>
+#include <iostream>
+#include <fstream>
+#include <memory>
+#include <sstream>
 #include <stream_compaction/cpu.h>
 #include <stream_compaction/naive.h>
 #include <stream_compaction/efficient.h>
 #include <stream_compaction/thrust.h>
 #include "testing_helpers.hpp"
 
-const int SIZE = 1 << 8; // feel free to change the size of array
+const int SIZE = 1 << 26; // feel free to change the size of array
 const int NPOT = SIZE - 3; // Non-Power-Of-Two
 int *a = new int[SIZE];
 int *b = new int[SIZE];
 int *c = new int[SIZE];
+int *d = new int[SIZE];
+
+#define ONLY_EFFECTIVE_SCAN 1
+#define PROFILE_LOGS 0
 
 int main(int argc, char* argv[]) {
     // Scan tests
@@ -47,6 +54,7 @@ int main(int argc, char* argv[]) {
     printArray(NPOT, c, true);
     printCmpResult(NPOT, b, c);
 
+//#if !ONLY_EFFECTIVE_SCAN
     zeroArray(SIZE, c);
     printDesc("naive scan, power-of-two");
     StreamCompaction::Naive::scan(SIZE, c, a);
@@ -66,6 +74,7 @@ int main(int argc, char* argv[]) {
     printElapsedTime(StreamCompaction::Naive::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
     //printArray(SIZE, c, true);
     printCmpResult(NPOT, b, c);
+//#endif // !ONLY_EFFECTIVE_SCAN
 
     zeroArray(SIZE, c);
     printDesc("work-efficient scan, power-of-two");
@@ -78,6 +87,20 @@ int main(int argc, char* argv[]) {
     printDesc("work-efficient scan, non-power-of-two");
     StreamCompaction::Efficient::scan(NPOT, c, a);
     printElapsedTime(StreamCompaction::Efficient::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
+    //printArray(NPOT, c, true);
+    printCmpResult(NPOT, b, c);
+
+    zeroArray(SIZE, c);
+    printDesc("work-efficient shared-memory scan, power-of-two");
+    StreamCompaction::EfficientSharedMem::scan(SIZE, c, a);
+    printElapsedTime(StreamCompaction::EfficientSharedMem::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
+    //printArray(SIZE, c, true);
+    printCmpResult(SIZE, b, c);
+
+    zeroArray(SIZE, c);
+    printDesc("work-efficient shared-memory scan, non-power-of-two");
+    StreamCompaction::EfficientSharedMem::scan(NPOT, c, a);
+    printElapsedTime(StreamCompaction::EfficientSharedMem::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
     //printArray(NPOT, c, true);
     printCmpResult(NPOT, b, c);
 
@@ -95,6 +118,19 @@ int main(int argc, char* argv[]) {
     //printArray(NPOT, c, true);
     printCmpResult(NPOT, b, c);
 
+#if PROFILE_LOGS
+    std::ofstream file("../data/time.txt", std::ios::out | std::ios::app);
+    file << ilog2ceil(SIZE);
+    file << ", " << StreamCompaction::CPU::timer().getCpuElapsedTimeForPreviousOperation();
+    file << ", " << StreamCompaction::Naive::timer().getGpuElapsedTimeForPreviousOperation();
+    file << ", " << StreamCompaction::Efficient::timer().getGpuElapsedTimeForPreviousOperation();
+    file << ", " << StreamCompaction::EfficientSharedMem::timer().getGpuElapsedTimeForPreviousOperation();
+    file << ", " << StreamCompaction::Thrust::timer().getGpuElapsedTimeForPreviousOperation();
+    file << "\n";
+    file.close();
+#endif // PROFILE_LOGS
+
+#if !ONLY_EFFECTIVE_SCAN
     printf("\n");
     printf("*****************************\n");
     printf("** STREAM COMPACTION TESTS **\n");
@@ -147,8 +183,73 @@ int main(int argc, char* argv[]) {
     //printArray(count, c, true);
     printCmpLenResult(count, expectedNPOT, b, c);
 
+    zeroArray(SIZE, c);
+    printDesc("work-efficient shared-memory compact, power-of-two");
+    count = StreamCompaction::EfficientSharedMem::compact(SIZE, c, a);
+    printElapsedTime(StreamCompaction::EfficientSharedMem::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
+    //printArray(count, c, true);
+    printCmpLenResult(count, expectedCount, b, c);
+
+    zeroArray(SIZE, c);
+    printDesc("work-efficient shared-memory compact, non-power-of-two");
+    count = StreamCompaction::EfficientSharedMem::compact(NPOT, c, a);
+    printElapsedTime(StreamCompaction::EfficientSharedMem::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
+    //printArray(count, c, true);
+    printCmpLenResult(count, expectedNPOT, b, c);
+
+    printf("\n");
+    printf("*****************************\n");
+    printf("** RADIX SORT TESTS **\n");
+    printf("*****************************\n");
+
+    genArray(SIZE - 1, a, 50);  // Leave a 0 at the end to test that edge case
+    a[SIZE - 1] = 0;
+    printArray(SIZE, a, true);
+
+    zeroArray(SIZE, b);
+    printDesc("cpu sort, power-of-two");
+    StreamCompaction::CPU::sort(SIZE, b, a);
+    printElapsedTime(StreamCompaction::CPU::timer().getCpuElapsedTimeForPreviousOperation(), "(std::chrono Measured)");
+    printArray(SIZE, b, true);
+
+    zeroArray(NPOT, d);
+    printDesc("cpu sort, non-power-of-two");
+    StreamCompaction::CPU::sort(NPOT, d, a);
+    printElapsedTime(StreamCompaction::CPU::timer().getCpuElapsedTimeForPreviousOperation(), "(std::chrono Measured)");
+    printArray(NPOT, d, true);
+
+    zeroArray(SIZE, c);
+    printDesc("work-efficient radix sort, power-of-two");
+    StreamCompaction::Efficient::radixsort(SIZE, c, a);
+    printElapsedTime(StreamCompaction::Efficient::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
+    //printArray(SIZE, c, true);
+    printCmpResult(SIZE, b, c);
+
+    zeroArray(NPOT, c);
+    printDesc("work-efficient radix sort, non-power-of-two");
+    StreamCompaction::Efficient::radixsort(NPOT, c, a);
+    printElapsedTime(StreamCompaction::Efficient::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
+    //printArray(NPOT, c, true);
+    printCmpResult(NPOT, d, c);
+
+    zeroArray(SIZE, c);
+    printDesc("work-efficient shared-memory radix sort, power-of-two");
+    StreamCompaction::EfficientSharedMem::radixsort(SIZE, c, a);
+    printElapsedTime(StreamCompaction::EfficientSharedMem::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
+    //printArray(SIZE, c, true);
+    printCmpResult(SIZE, b, c);
+
+    zeroArray(NPOT, c);
+    printDesc("work-efficient shared-memory radix sort, non-power-of-two");
+    StreamCompaction::EfficientSharedMem::radixsort(NPOT, c, a);
+    printElapsedTime(StreamCompaction::EfficientSharedMem::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
+    //printArray(NPOT, c, true);
+    printCmpResult(NPOT, d, c);
+#endif // !ONLY_EFFECTIVE_SCAN
+
     system("pause"); // stop Win32 console from closing on exit
     delete[] a;
     delete[] b;
     delete[] c;
+    delete[] d;
 }

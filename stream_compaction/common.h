@@ -13,12 +13,14 @@
 #define FILENAME (strrchr(__FILE__, '/') ? strrchr(__FILE__, '/') + 1 : __FILE__)
 #define checkCUDAError(msg) checkCUDAErrorFn(msg, FILENAME, __LINE__)
 
+#define GET_BIT(num, k) (((num) >> (k)) & 1)
+
 /**
  * Check for CUDA errors; print and exit if there was a problem.
  */
 void checkCUDAErrorFn(const char *msg, const char *file = NULL, int line = -1);
 
-inline int ilog2(int x) {
+__host__ __device__ __forceinline__ constexpr int ilog2(int x) {
     int lg = 0;
     while (x >>= 1) {
         ++lg;
@@ -26,7 +28,7 @@ inline int ilog2(int x) {
     return lg;
 }
 
-inline int ilog2ceil(int x) {
+__host__ __device__ __forceinline__ constexpr int ilog2ceil(int x) {
     return x == 1 ? 0 : ilog2(x - 1) + 1;
 }
 
@@ -36,6 +38,12 @@ namespace StreamCompaction {
 
         __global__ void kernScatter(int n, int *odata,
                 const int *idata, const int *bools, const int *indices);
+
+        __global__ void kernMapToInverseBooleanDigit(int n, int* bools, const int* idata, int digit);
+
+        __global__ void kernComputeTData(int n, int* tdata, const int* fdata, int totalFalses);
+
+        __global__ void kernWriteRadixSort(int n, int* odata, const int* idata, const int* fdata, const int* tdata, int digit);
 
         /**
         * This class is used for timing the performance
