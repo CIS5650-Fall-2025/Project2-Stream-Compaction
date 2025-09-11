@@ -1,6 +1,8 @@
 #include <cstdio>
 #include "cpu.h"
 
+#include <vector>
+
 #include "common.h"
 
 namespace StreamCompaction {
@@ -19,7 +21,16 @@ namespace StreamCompaction {
          */
         void scan(int n, int *odata, const int *idata) {
             timer().startCpuTimer();
-            // TODO
+            odata[0] = idata[0];
+        	for (int i = 1; i < n; i++)
+        	{
+                odata[i] = odata[i - 1] + idata[i];
+        	}
+            for (int i = n - 1; i > 0; i--)
+            {
+                odata[i] = odata[i - 1];
+            }
+            odata[0] = 0;
             timer().endCpuTimer();
         }
 
@@ -30,9 +41,17 @@ namespace StreamCompaction {
          */
         int compactWithoutScan(int n, int *odata, const int *idata) {
             timer().startCpuTimer();
-            // TODO
+            int idx = 0;
+            for (int i = 0; i < n; i++)
+            {
+	            if (idata[i] != 0)
+	            {
+                    odata[idx] = idata[i];
+                    idx++;
+	            }
+            }
             timer().endCpuTimer();
-            return -1;
+            return idx;
         }
 
         /**
@@ -42,9 +61,37 @@ namespace StreamCompaction {
          */
         int compactWithScan(int n, int *odata, const int *idata) {
             timer().startCpuTimer();
-            // TODO
+            int *isZero = new int[n];
+            int *scanArr = new int[n];
+
+            // Map to bool array
+            for (int i = 0; i < n; i++)
+            {
+                isZero[i] = (idata[i] != 0 ? 1 : 0);
+            }
+
+            // Scan step
+            scanArr[0] = isZero[0];
+            for (int i = 1; i < n; i++)
+            {
+                scanArr[i] = scanArr[i - 1] + isZero[i];
+            }
+            for (int i = n - 1; i > 0; i--)
+            {
+                scanArr[i] = scanArr[i - 1];
+            }
+            scanArr[0] = 0;
+
+            // Scatter step
+            for (int i = 0; i < n; i++)
+            {
+	            if (isZero[i] == 1)
+	            {
+                    odata[scanArr[i]] = idata[i];
+	            }
+            }
             timer().endCpuTimer();
-            return -1;
+            return scanArr[n - 1] + isZero[n - 1];
         }
     }
 }
