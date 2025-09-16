@@ -20,6 +20,10 @@ namespace StreamCompaction {
         void scan(int n, int *odata, const int *idata) {
             timer().startCpuTimer();
             // TODO
+            odata[0] = 0;
+            for (int k = 1; k < n; ++k) {
+                odata[k] = odata[k - 1] + idata[k-1];
+            }
             timer().endCpuTimer();
         }
 
@@ -31,8 +35,15 @@ namespace StreamCompaction {
         int compactWithoutScan(int n, int *odata, const int *idata) {
             timer().startCpuTimer();
             // TODO
+            int counter = 0;
+            for (int k = 0; k < n; ++k) {
+                if (idata[k] != 0) {
+                    odata[counter] = idata[k];
+                    counter++;
+                }
+            }
             timer().endCpuTimer();
-            return -1;
+            return counter;
         }
 
         /**
@@ -43,8 +54,28 @@ namespace StreamCompaction {
         int compactWithScan(int n, int *odata, const int *idata) {
             timer().startCpuTimer();
             // TODO
+            int counter = 0;
+            int* boolArray = new int[n];
+            for (int k = 0; k < n; ++k) {
+                if (idata[k] != 0) boolArray[k] = 1;
+                else boolArray[k] = 0;
+            }
+            int* scanArray = new int[n];
+            scanArray[0] = 0;
+            for (int k = 1; k < n; ++k) {
+                scanArray[k] = scanArray[k - 1] + boolArray[k - 1];
+            }
+            for (int k = 0; k < n; ++k) {
+                if (idata[k] != 0) {
+                    int idx = scanArray[k];
+                    odata[idx] = idata[k];
+                }
+            }
+            counter = scanArray[n - 1] + boolArray[n - 1];
+            delete[] boolArray;
+            delete[] scanArray;
             timer().endCpuTimer();
-            return -1;
+            return counter;
         }
     }
 }
