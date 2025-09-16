@@ -7,21 +7,53 @@
  */
 
 #include <cstdio>
+#include <fstream>
+#include <iostream>
+#include <iomanip>
 #include <stream_compaction/cpu.h>
 #include <stream_compaction/naive.h>
 #include <stream_compaction/efficient.h>
 #include <stream_compaction/thrust.h>
 #include "testing_helpers.hpp"
 
-const int SIZE = 1 << 8; // feel free to change the size of array
+ 
+const int selectedDevice = 0; // Hardcode GPU selection
+const int SIZE = 1 << 26; // feel free to change the size of array
 const int NPOT = SIZE - 3; // Non-Power-Of-Two
 int *a = new int[SIZE];
 int *b = new int[SIZE];
 int *c = new int[SIZE];
 
 int main(int argc, char* argv[]) {
-    // Scan tests
+    // Query available GPUs
+    int deviceCount = 1;
+    cudaGetDeviceCount(&deviceCount);
 
+    if (deviceCount == 0) {
+        std::cerr << "No CUDA-capable devices found!" << std::endl;
+        return -1;
+    }
+
+    std::cout << "Found " << deviceCount << " CUDA device(s):" << std::endl;
+
+    // Display information about each GPU
+    for (int i = 0; i < deviceCount; i++) {
+        cudaDeviceProp deviceProp;
+        cudaGetDeviceProperties(&deviceProp, i);
+        std::cout << "Device " << i << ": " << deviceProp.name << std::endl;
+        std::cout << "  Compute capability: " << deviceProp.major << "." << deviceProp.minor << std::endl;
+        std::cout << "  Total memory: " << (deviceProp.totalGlobalMem / 1024 / 1024) << " MB" << std::endl;
+        std::cout << "  SM count: " << deviceProp.multiProcessorCount << std::endl;
+    }
+
+    
+
+    // Set the device
+    cudaSetDevice(selectedDevice);
+    std::cout << "\nUsing device " << selectedDevice << ", Array Size n = " << SIZE << std::endl;
+    std::cout << "===============================================\n" << std::endl;
+
+    // Scan tests
     printf("\n");
     printf("****************\n");
     printf("** SCAN TESTS **\n");
@@ -52,7 +84,7 @@ int main(int argc, char* argv[]) {
     StreamCompaction::Naive::scan(SIZE, c, a);
     printElapsedTime(StreamCompaction::Naive::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
     //printArray(SIZE, c, true);
-    printCmpResult(SIZE, b, c);
+    printCmpResultThree(SIZE, b, c, a);
 
     /* For bug-finding only: Array of 1s to help find bugs in stream compaction or scan
     onesArray(SIZE, c);
@@ -65,7 +97,7 @@ int main(int argc, char* argv[]) {
     StreamCompaction::Naive::scan(NPOT, c, a);
     printElapsedTime(StreamCompaction::Naive::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
     //printArray(SIZE, c, true);
-    printCmpResult(NPOT, b, c);
+    printCmpResultThree(NPOT, b, c, a);
 
     zeroArray(SIZE, c);
     printDesc("work-efficient scan, power-of-two");
@@ -147,8 +179,80 @@ int main(int argc, char* argv[]) {
     //printArray(count, c, true);
     printCmpLenResult(count, expectedNPOT, b, c);
 
-    system("pause"); // stop Win32 console from closing on exit
     delete[] a;
     delete[] b;
     delete[] c;
+
+    // ========================================
+    // CSV OUTPUT FOR PERFORMANCE GRAPHING
+    // ========================================
+
+    printf("\n\n========================================\n");
+    printf("CSV Performance Data (for graphing)\n");
+    printf("========================================\n\n");
+
+    std::ofstream csvFile("results.csv");
+    if (!csvFile.is_open()) {
+        std::cerr << "Error: Could not open results.csv for writing!" << std::endl;
+        return -1;
+    }
+
+    // Header
+    const char* header = "Size,CPU_Scan,Naive_Scan,Efficient_Scan,Thrust_Scan,CPU_Compact,Efficient_Compact";
+    printf("%s\n", header);
+    csvFile << header << std::endl;
+
+    for (int power = 21; power <= 29; power++) {
+        int testSize = 1 << power;
+
+        int* testA = new int[testSize];
+        int* testB = new int[testSize];
+        int* testC = new int[testSize];
+
+        // Scan performance
+        genArray(testSize - 1, testA, 50);
+        testA[testSize - 1] = 0;
+
+        StreamCompaction::CPU::scan(testSize, testB, testA);
+        float t1 = StreamCompaction::CPU::timer().getCpuElapsedTimeForPreviousOperation();
+
+        StreamCompaction::Naive::scan(testSize, testC, testA);
+        float t2 = StreamCompaction::Naive::timer().getGpuElapsedTimeForPreviousOperation();
+
+        StreamCompaction::Efficient::scan(testSize, testC, testA);
+        float t3 = StreamCompaction::Efficient::timer().getGpuElapsedTimeForPreviousOperation();
+
+        StreamCompaction::Thrust::scan(testSize, testC, testA);
+        float t4 = StreamCompaction::Thrust::timer().getGpuElapsedTimeForPreviousOperation();
+
+        // Compaction performance
+        genArray(testSize - 1, testA, 4);
+        testA[testSize - 1] = 0;
+
+        StreamCompaction::CPU::compactWithoutScan(testSize, testB, testA);
+        float t5 = StreamCompaction::CPU::timer().getCpuElapsedTimeForPreviousOperation();
+
+        StreamCompaction::Efficient::compact(testSize, testC, testA);
+        float t6 = StreamCompaction::Efficient::timer().getGpuElapsedTimeForPreviousOperation();
+
+        printf("%d,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f\n",
+            testSize, t1, t2, t3, t4, t5, t6);
+
+        csvFile << testSize << "," << std::fixed << std::setprecision(3)
+            << t1 << "," << t2 << "," << t3 << "," << t4 << "," << t5 << "," << t6 << std::endl;
+
+
+
+        delete[] testA;
+        delete[] testB;
+        delete[] testC;
+    }
+
+    csvFile.close();
+
+    printf("\nPerformance data saved to results.csv\n");
+    printf("========================================\n\n");
+
+    system("pause"); // stop Win32 console from closing on exit
+    
 }
