@@ -19,7 +19,14 @@ namespace StreamCompaction {
          */
         void scan(int n, int *odata, const int *idata) {
             timer().startCpuTimer();
-            // TODO
+
+            int sum = 0;
+            for (int k = 0; k < n; ++k)
+            {
+                odata[k] = sum;
+                sum += idata[k];
+            }
+
             timer().endCpuTimer();
         }
 
@@ -29,10 +36,20 @@ namespace StreamCompaction {
          * @returns the number of elements remaining after compaction.
          */
         int compactWithoutScan(int n, int *odata, const int *idata) {
+            int count = 0;
+            
             timer().startCpuTimer();
-            // TODO
+            for (int k = 0; k != n; ++k)
+            {
+                int num = idata[k];
+                if (!num)
+                    continue;
+
+                odata[count++] = num;
+            }
             timer().endCpuTimer();
-            return -1;
+
+            return count;
         }
 
         /**
@@ -41,10 +58,42 @@ namespace StreamCompaction {
          * @returns the number of elements remaining after compaction.
          */
         int compactWithScan(int n, int *odata, const int *idata) {
+            
+            int* condArr = new int[n];
+            if (!condArr)
+                return -1;
+
             timer().startCpuTimer();
-            // TODO
+
+            // conditional array
+            for (int k = 0; k != n; ++k)
+            {
+                condArr[k] = idata[k] ? 1 : 0;
+            }
+
+            // scan
+            int sum = 0;
+            for (int k = 0; k < n; ++k)
+            {
+                odata[k] = sum;
+                sum += condArr[k];
+            }
+
+            // scatter
+            int count = 0;
+            for (int k = 0; k != n; ++k)
+            {
+                if (condArr[k])
+                {
+                    count++;
+                    odata[odata[k]] = idata[k];
+                }
+            }
+
             timer().endCpuTimer();
-            return -1;
+            delete[] condArr;
+            
+            return count;
         }
     }
 }
