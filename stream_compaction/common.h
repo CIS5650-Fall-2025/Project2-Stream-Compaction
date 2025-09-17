@@ -9,9 +9,18 @@
 #include <algorithm>
 #include <chrono>
 #include <stdexcept>
+#include <iostream>
+
+#include "termcolor.hpp"
+
 
 #define FILENAME (strrchr(__FILE__, '/') ? strrchr(__FILE__, '/') + 1 : __FILE__)
 #define checkCUDAError(msg) checkCUDAErrorFn(msg, FILENAME, __LINE__)
+
+#define SCOPED_CPU_TIMER StreamCompaction::Common::ScopedCpuTimer timer##__FUNCTION__(__FUNCTION__, __LINE__);
+#define SCOPED_GPU_TIMER StreamCompaction::Common::ScopedGpuTimer timer##__FUNCTION__(__FUNCTION__, __LINE__);
+
+#define BLOCK_SIZE 128
 
 /**
  * Check for CUDA errors; print and exit if there was a problem.
@@ -37,6 +46,66 @@ namespace StreamCompaction {
         __global__ void kernScatter(int n, int *odata,
                 const int *idata, const int *bools, const int *indices);
 
+        class ScopedCpuTimer
+        {
+            using time_point_t = std::chrono::high_resolution_clock::time_point;
+            time_point_t time_start_cpu;
+            time_point_t time_end_cpu;
+            std::string ScopeName;
+            int line;
+        public:
+			ScopedCpuTimer(std::string InScopeName, int lineNumber) : ScopeName(InScopeName), line(lineNumber)
+            {
+                time_start_cpu = std::chrono::high_resolution_clock::now();
+            }
+            ~ScopedCpuTimer()
+            {
+                time_end_cpu = std::chrono::high_resolution_clock::now();
+                std::chrono::duration<double, std::milli> duro = time_end_cpu - time_start_cpu;
+				double milli = duro.count();
+                if (milli<1.0)
+                {
+					std::cout <<termcolor::blue << "[CPU] " << termcolor::reset<< ScopeName << " at line "<<line<< " took " << milli * 1000.0 << " us" << std::endl;
+                }else
+                {
+                    std::cout << termcolor::blue << "[CPU] " << termcolor::reset << ScopeName << " at line " << line << " took " << milli << " ms" << std::endl;
+                }
+			}
+        };
+
+        class ScopedGpuTimer
+        {
+        public:
+            cudaEvent_t start = nullptr;
+            cudaEvent_t stop = nullptr;
+			std::string ScopeName;
+            int line;
+			ScopedGpuTimer(std::string InScopeName, int lineNumber) : ScopeName(InScopeName), line(lineNumber)
+            {
+                cudaEventCreate(&start);
+                cudaEventCreate(&stop);
+                cudaEventRecord(start);
+            }
+            ~ScopedGpuTimer()
+            {
+                cudaEventRecord(stop);
+                cudaEventSynchronize(stop);
+                float milli = 0;
+                cudaEventElapsedTime(&milli, start, stop);
+                if (milli < 1.0)
+                {
+                    std::cout << termcolor::yellow << "[GPU] " << termcolor::reset << ScopeName << " at line " << line << " took " << milli * 1000.0 << " us" << std::endl;
+                }
+                else
+                {
+                    std::cout << termcolor::yellow << "[GPU] " << termcolor::reset << ScopeName << " at line " << line << " took " << milli << " ms" << std::endl;
+                }
+                cudaEventDestroy(start);
+                cudaEventDestroy(stop);
+			}
+        };
+
+
         /**
         * This class is used for timing the performance
         * Uncopyable and unmovable
@@ -46,6 +115,12 @@ namespace StreamCompaction {
         class PerformanceTimer
         {
         public:
+            struct TimeElapse
+            {
+                double time;
+				const char* unit;
+            };
+
             PerformanceTimer()
             {
                 cudaEventCreate(&event_start);
@@ -58,10 +133,11 @@ namespace StreamCompaction {
                 cudaEventDestroy(event_end);
             }
 
-            void startCpuTimer()
+            void startCpuTimer(bool useMicrosecs = false)
             {
                 if (cpu_timer_started) { throw std::runtime_error("CPU timer already started"); }
                 cpu_timer_started = true;
+				outputMicrosec = useMicrosecs;
 
                 time_start_cpu = std::chrono::high_resolution_clock::now();
             }
@@ -75,14 +151,18 @@ namespace StreamCompaction {
                 std::chrono::duration<double, std::milli> duro = time_end_cpu - time_start_cpu;
                 prev_elapsed_time_cpu_milliseconds =
                     static_cast<decltype(prev_elapsed_time_cpu_milliseconds)>(duro.count());
-
+                if (outputMicrosec)
+                {
+					prev_elapsed_time_cpu_milliseconds *= 1000.0f;
+                }
                 cpu_timer_started = false;
             }
 
-            void startGpuTimer()
+            void startGpuTimer(bool useMicrosecs = false)
             {
                 if (gpu_timer_started) { throw std::runtime_error("GPU timer already started"); }
                 gpu_timer_started = true;
+                outputMicrosec = useMicrosecs;
 
                 cudaEventRecord(event_start);
             }
@@ -95,18 +175,27 @@ namespace StreamCompaction {
                 if (!gpu_timer_started) { throw std::runtime_error("GPU timer not started"); }
 
                 cudaEventElapsedTime(&prev_elapsed_time_gpu_milliseconds, event_start, event_end);
+                if (outputMicrosec)
+                {
+					prev_elapsed_time_gpu_milliseconds *= 1000.0f;
+                }
                 gpu_timer_started = false;
             }
 
-            float getCpuElapsedTimeForPreviousOperation() //noexcept //(damn I need VS 2015
+            TimeElapse getCpuElapsedTimeForPreviousOperation() //noexcept //(damn I need VS 2015
             {
-                return prev_elapsed_time_cpu_milliseconds;
+                return { prev_elapsed_time_cpu_milliseconds, unit() };
             }
 
-            float getGpuElapsedTimeForPreviousOperation() //noexcept
+            TimeElapse getGpuElapsedTimeForPreviousOperation() //noexcept
             {
-                return prev_elapsed_time_gpu_milliseconds;
+                return { prev_elapsed_time_gpu_milliseconds, unit() };
             }
+
+            const char* unit()
+            {
+                return outputMicrosec ? "us" : "ms";
+			}
 
             // remove copy and move functions
             PerformanceTimer(const PerformanceTimer&) = delete;
@@ -124,6 +213,7 @@ namespace StreamCompaction {
 
             bool cpu_timer_started = false;
             bool gpu_timer_started = false;
+            bool outputMicrosec = false;
 
             float prev_elapsed_time_cpu_milliseconds = 0.f;
             float prev_elapsed_time_gpu_milliseconds = 0.f;
