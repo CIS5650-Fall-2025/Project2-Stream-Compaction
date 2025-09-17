@@ -20,7 +20,7 @@ A simple sequential implementation of exclusive prefix-sum used for correctness 
 - Serves as the “ground truth” against which GPU implementations are compared.  
 
 ### Naive GPU Scan
-Implements an exclusive prefix-sum using the **up-sweep / down-sweep** style approach.  
+The Naive scan is a straightforward parallel implementation that computes prefix sums using multiple passes with increasing strides.  
 - At each iteration `d`, threads compute partial sums at increasing step (`2^(d-1)`).  
 - Uses **two device buffers** (`devA`, `devB`) that swap after each iteration to hold intermediate results.  
 - Using`cudaDeviceSynchronize()`to ensure correctness across kernel launches.  
@@ -63,3 +63,76 @@ Uses the high-level **Thrust library** to run `thrust::exclusive_scan` on the GP
 - **Work-Efficient Scan**: Block size 128 also performed best, with 2.99 ms (power-of-two) and 2.03 ms (non-power-of-two).  
 - Smaller block sizes (64, 32) resulted in noticeably slower runtimes.
 - Therefore, the optimized block size for this GPU is **128 threads** per block.
+
+### Array Size
+![Scan Performance vs Array Size](ArraySize.png)
+
+When comparing performance across increasing array sizes (`2^16` to `2^23`), each scan implementation demonstrates distinct scaling behavior and bottlenecks:
+
+#### CPU Scan  
+The CPU version is the simplest one: it just loops through the array one element at a time. This means it does `O(n)` work but has no parallelism. As the array size grows, the runtime grows almost perfectly linearly, reaching ~15 ms at `2^23`. The main bottleneck here is computation since everything happens sequentially. This works fine for small arrays, but it quickly falls behind compared to the GPU versions.  
+
+#### Naive GPU Scan  
+The Naive GPU scan improves over the CPU by letting many threads work in parallel, but the algorithm itself is inefficient. At each pass, every element is rewritten, and this happens for `log₂(n)` passes. This adds up to `O(n log n)` total work. Two buffers are swapped back and forth every pass, and synchronization is needed between iterations. The result is lots of redundant computation and heavy global memory traffic. It can beat the CPU for smaller arrays, but as the size grows, the wasted work makes it much slower than more optimized scans.  
+
+#### Work-Efficient GPU Scan  
+The Work-Efficient scan improves on the Naive version by avoiding a lot of wasted work. It only does about `O(n)` total operations, which makes it scale much better for large arrays. In practice, it runs faster than the Naive scan once the input gets big enough. The main drawback is that its memory access pattern is not always ideal — threads sometimes read and write from scattered locations instead of lined-up ones. Since the actual math per thread is very small, the performance ends up limited by memory bandwidth, rather than by computation. This makes it efficient, but still not as fast as Thrust.
+
+#### Thrust Scan  
+Thrust is by far the fastest method. Even with very large arrays like `2^23`, it finishes in under 1 ms. It’s a library function that is highly optimized for the GPU. It seems to make very efficient use of memory and parallelism, so the runtime ends up being limited only by how fast data can be moved in and out of GPU memory. The math itself is so quick that memory bandwidth is the main bottleneck.
+
+## Test Output
+
+
+****************
+** SCAN TESTS **
+****************
+    [  27  18  49  22   1  45  28  29  35  31  40   1  36 ...  27   0 ]
+==== cpu scan, power-of-two ====
+   elapsed time: 0.1091ms    (std::chrono Measured)
+    [   0  27  45  94 116 117 162 190 219 254 285 325 326 ... 1607668 1607695 ]
+==== cpu scan, non-power-of-two ====
+   elapsed time: 0.1352ms    (std::chrono Measured)
+    [   0  27  45  94 116 117 162 190 219 254 285 325 326 ... 1607580 1607616 ]
+    passed
+==== naive scan, power-of-two ====
+   elapsed time: 0.493056ms    (CUDA Measured)
+    passed
+==== naive scan, non-power-of-two ====
+   elapsed time: 0.388224ms    (CUDA Measured)
+    passed
+==== work-efficient scan, power-of-two ====
+   elapsed time: 0.781056ms    (CUDA Measured)
+    passed
+==== work-efficient scan, non-power-of-two ====
+   elapsed time: 1.94253ms    (CUDA Measured)
+    passed
+==== thrust scan, power-of-two ====
+   elapsed time: 0.084992ms    (CUDA Measured)
+    passed
+==== thrust scan, non-power-of-two ====
+   elapsed time: 0.076576ms    (CUDA Measured)
+    passed
+
+*****************************
+** STREAM COMPACTION TESTS **
+*****************************
+    [   1   2   3   0   1   1   2   1   1   1   2   3   2 ...   3   0 ]
+==== cpu compact without scan, power-of-two ====
+   elapsed time: 0.1351ms    (std::chrono Measured)
+    [   1   2   3   1   1   2   1   1   1   2   3   2   1 ...   1   3 ]
+    passed
+==== cpu compact without scan, non-power-of-two ====
+   elapsed time: 0.1345ms    (std::chrono Measured)
+    [   1   2   3   1   1   2   1   1   1   2   3   2   1 ...   3   3 ]
+    passed
+==== cpu compact with scan ====
+   elapsed time: 0.3479ms    (std::chrono Measured)
+    [   1   2   3   1   1   2   1   1   1   2   3   2   1 ...   1   3 ]
+    passed
+==== work-efficient compact, power-of-two ====
+   elapsed time: 0.866752ms    (CUDA Measured)
+    passed
+==== work-efficient compact, non-power-of-two ====
+   elapsed time: 0.733088ms    (CUDA Measured)
+    passed
