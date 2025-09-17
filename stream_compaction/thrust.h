@@ -3,9 +3,13 @@
 #include "common.h"
 
 namespace StreamCompaction {
-    namespace Thrust {
-        StreamCompaction::Common::PerformanceTimer& timer();
+namespace Thrust {
 
-        void scan(int n, int *odata, const int *idata);
-    }
-}
+StreamCompaction::Common::PerformanceTimer& timer();
+
+void scan(int n, int* odata, const int* idata);
+
+int compact(int n, int* odata, const int* idata);
+
+}  // namespace Thrust
+}  // namespace StreamCompaction

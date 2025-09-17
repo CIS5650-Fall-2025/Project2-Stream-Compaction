@@ -3,11 +3,13 @@
 #include "common.h"
 
 namespace StreamCompaction {
-    namespace Efficient {
-        StreamCompaction::Common::PerformanceTimer& timer();
+namespace Efficient {
 
-        void scan(int n, int *odata, const int *idata);
+StreamCompaction::Common::PerformanceTimer& timer();
 
-        int compact(int n, int *odata, const int *idata);
-    }
-}
+void scan(int n, int* odata, const int* idata);
+
+int compact(int n, int* odata, const int* idata);
+
+}  // namespace Efficient
+}  // namespace StreamCompaction
