@@ -1,5 +1,6 @@
 #include <cuda.h>
 #include <cuda_runtime.h>
+
 #include <thrust/device_vector.h>
 #include <thrust/host_vector.h>
 #include <thrust/scan.h>
@@ -22,6 +23,14 @@ namespace StreamCompaction {
             // TODO use `thrust::exclusive_scan`
             // example: for device_vectors dv_in and dv_out:
             // thrust::exclusive_scan(dv_in.begin(), dv_in.end(), dv_out.begin());
+            thrust::host_vector<int> h_in(idata, idata + n);
+
+            thrust::device_vector<int> d_in = h_in;
+            thrust::device_vector<int> d_out(n);
+
+            thrust::exclusive_scan(d_in.begin(), d_in.end(), d_out.begin());
+
+            thrust::copy(d_out.begin(), d_out.end(), odata);
             timer().endGpuTimer();
         }
     }

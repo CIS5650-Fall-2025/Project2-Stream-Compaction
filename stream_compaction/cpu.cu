@@ -20,6 +20,12 @@ namespace StreamCompaction {
         void scan(int n, int *odata, const int *idata) {
             timer().startCpuTimer();
             // TODO
+            
+            odata[0] = 0;
+            for (int i = 1; i < n; i++)
+            {
+                odata[i] = odata[i - 1] + idata[i - 1];
+            }
             timer().endCpuTimer();
         }
 
@@ -30,21 +36,55 @@ namespace StreamCompaction {
          */
         int compactWithoutScan(int n, int *odata, const int *idata) {
             timer().startCpuTimer();
-            // TODO
+            int count = 0; 
+            for (int i = 0; i < n; i++) {
+                if (idata[i] != 0) {
+                    odata[count] = idata[i];
+                    count++;
+                }
+            }
             timer().endCpuTimer();
-            return -1;
+            return count;
         }
+
+
+        void scanHelper(int n, int* odata, const int* idata) {
+            odata[0] = 0;
+            for (int i = 1; i < n; i++) {
+                odata[i] = odata[i - 1] + idata[i - 1];
+            }
+        }
+
 
         /**
          * CPU stream compaction using scan and scatter, like the parallel version.
          *
          * @returns the number of elements remaining after compaction.
          */
-        int compactWithScan(int n, int *odata, const int *idata) {
+        int compactWithScan(int n, int* odata, const int* idata) {
             timer().startCpuTimer();
-            // TODO
+
+            int* bool_map = new int[n];
+            for (int i = 0; i < n; i++) {
+                bool_map[i] = (idata[i] != 0) ? 1 : 0;
+            }
+
+            int* scan_result = new int[n];
+            scanHelper(n, scan_result, bool_map);
+
+            int count = 0;
+            for (int i = 0; i < n; i++) {
+                if (bool_map[i] == 1) {
+                    odata[scan_result[i]] = idata[i];
+                    count++;
+                }
+            }
+
+            delete[] bool_map;
+            delete[] scan_result;
+
             timer().endCpuTimer();
-            return -1;
+            return count;
         }
     }
 }
