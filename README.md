@@ -47,3 +47,19 @@ Builds on the work-efficient scan to remove unwanted elements (e.g., zeros) from
 Uses the high-level **Thrust library** to run `thrust::exclusive_scan` on the GPU.  
 - Provides a highly optimized, production-ready implementation.  
 - Serves as a performance and correctness comparison against the custom naive and work-efficient implementations.  
+
+## Performance Analysis
+
+### Block Size (with Array Size = 1 << 23)
+
+| Implementation         | Block Size = 128 | Block Size = 64 | Block Size = 32 |
+|------------------------|------------------|-----------------|-----------------|
+| **Naive Scan (Power of 2)**    | 7.71331 ms       | 8.90992 ms      | 13.3062 ms     |
+| **Naive Scan (Non-Power of 2)**| 7.60579 ms       | 7.78397 ms      | 13.5380 ms     |
+| **Work-Efficient Scan (Power of 2)** | 2.99248 ms       | 3.06944 ms      | 4.31466 ms     |
+| **Work-Efficient Scan (Non-Power of 2)** | 2.02752 ms       | 2.16781 ms      | 2.08486 ms     |
+
+- **Naive Scan**: Block size 128 achieved the lowest runtime for both power-of-two (7.71 ms) and non-power-of-two (7.60 ms) inputs.  
+- **Work-Efficient Scan**: Block size 128 also performed best, with 2.99 ms (power-of-two) and 2.03 ms (non-power-of-two).  
+- Smaller block sizes (64, 32) resulted in noticeably slower runtimes.
+- Therefore, the optimized block size for this GPU is **128 threads** per block.
