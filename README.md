@@ -81,7 +81,7 @@ The Work-Efficient scan improves on the Naive version by avoiding a lot of waste
 #### Thrust Scan  
 Thrust is by far the fastest method. Even with very large arrays like 2^23, it finishes in under 1 ms. It’s a library function that is highly optimized for the GPU. It seems to make very efficient use of memory and parallelism, so the runtime ends up being limited only by how fast data can be moved in and out of GPU memory. The math itself is so quick that memory bandwidth is the main bottleneck.
 
-## Test Output (blocksize = 128, arrayssize = 2^23)
+## Test Output (blocksize = 128, arraysize = 1 << 23)
 
 ```
 ****************
