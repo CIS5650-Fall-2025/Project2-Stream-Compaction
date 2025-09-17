@@ -18,11 +18,21 @@ namespace StreamCompaction {
          * Performs prefix-sum (aka scan) on idata, storing the result into odata.
          */
         void scan(int n, int *odata, const int *idata) {
-            timer().startGpuTimer();
+            thrust::device_vector<int> iDevice(idata, idata + n);
+            thrust::device_vector<int> oDevice(n);
             // TODO use `thrust::exclusive_scan`
             // example: for device_vectors dv_in and dv_out:
-            // thrust::exclusive_scan(dv_in.begin(), dv_in.end(), dv_out.begin());
+            cudaDeviceSynchronize();
+
+
+            timer().startGpuTimer();
+
+            thrust::exclusive_scan(iDevice.begin(), iDevice.end(), oDevice.begin());
+            cudaDeviceSynchronize();
+
             timer().endGpuTimer();
+            
+            thrust::copy_n(oDevice.begin(), n, odata);
         }
     }
 }
