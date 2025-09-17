@@ -4,10 +4,16 @@
 
 namespace StreamCompaction {
     namespace Efficient {
-        StreamCompaction::Common::PerformanceTimer& timer();
+        StreamCompaction::Common::PerformanceTimer &timer();
 
-        void scan(int n, int *odata, const int *idata);
+        void scan(int n, int *odata, const int *idata, int blockSize);
 
-        int compact(int n, int *odata, const int *idata);
+        inline void scan(int n, int *odata, const int *idata) { scan(n, odata, idata, -1); }
+
+        int compact(int n, int *odata, const int *idata, int blockSize);
+
+        inline int compact(int n, int *odata, const int *idata) {
+            return compact(n, odata, idata, -1);
+        }
     }
 }

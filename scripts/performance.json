@@ -1,0 +1,1442 @@
+[
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 16,
+        "time": 0.00025000000105000004
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 13,
+        "time": 0.00013000000105000003
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 32,
+        "time": 0.00030000000560000004
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 29,
+        "time": 0.00024000000130000002
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 64,
+        "time": 0.00014999999840000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 61,
+        "time": 0.00030000000775000005
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 128,
+        "time": 0.0003300000039
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 125,
+        "time": 0.00029000000715
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 256,
+        "time": 0.0004299999958
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 253,
+        "time": 0.0005599999852500001
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 512,
+        "time": 0.0007300000072000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 509,
+        "time": 0.0005600000028000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 1024,
+        "time": 0.0024200000357
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 1021,
+        "time": 0.0011600000066
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 2048,
+        "time": 0.0015800000105999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 2045,
+        "time": 0.0017299999776
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 4096,
+        "time": 0.0027700000429999997
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 4093,
+        "time": 0.003739999969
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 8192,
+        "time": 0.012350000162
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 8189,
+        "time": 0.005109999953999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 16384,
+        "time": 0.017919999749
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 16381,
+        "time": 0.009520000170000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 32768,
+        "time": 0.019830000074
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 32765,
+        "time": 0.029069999748999997
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 65536,
+        "time": 0.03700999972
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 65533,
+        "time": 0.04673999977
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 131072,
+        "time": 0.05842999929
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 131069,
+        "time": 0.06685000047999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 262144,
+        "time": 0.11926000113999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 262141,
+        "time": 0.11873999900000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 524288,
+        "time": 0.22090999779999998
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 524285,
+        "time": 0.2270400003
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 1048576,
+        "time": 0.46264000250000004
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 1048573,
+        "time": 0.44220999469999994
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 2097152,
+        "time": 0.8150799991
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 2097149,
+        "time": 0.8720100045000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 4194304,
+        "time": 1.7742799980000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 4194301,
+        "time": 1.8275800110000002
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 8388608,
+        "time": 3.4640300269999997
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 8388605,
+        "time": 3.362529993
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 16777216,
+        "time": 6.993960047000002
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 16777213,
+        "time": 7.115759993
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 33554432,
+        "time": 13.783430099999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 33554429,
+        "time": 13.915969850000002
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 67108864,
+        "time": 27.28339006
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 67108861,
+        "time": 27.26784
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 134217728,
+        "time": 53.63389968
+    },
+    {
+        "operation": "scan",
+        "implementation": "cpu",
+        "input_size": 134217725,
+        "time": 55.663139720000004
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 16,
+        "time": 0.043801599940000005
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 13,
+        "time": 0.05164160099
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 32,
+        "time": 0.047331199780000006
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 29,
+        "time": 0.04742400105999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 64,
+        "time": 0.048412799810000004
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 61,
+        "time": 0.059200000190000004
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 128,
+        "time": 0.03954880014000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 125,
+        "time": 0.06078080121
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 256,
+        "time": 0.06831680054
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 253,
+        "time": 0.06890880058
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 512,
+        "time": 0.10325119943000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 509,
+        "time": 0.08137280046999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 1024,
+        "time": 0.07716160044
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 1021,
+        "time": 0.06329279951000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 2048,
+        "time": 0.07493120021
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 2045,
+        "time": 0.09300480001
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 4096,
+        "time": 0.08738880011000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 4093,
+        "time": 0.08106879847000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 8192,
+        "time": 0.08349440022
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 8189,
+        "time": 0.09429760018000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 16384,
+        "time": 0.10271359978000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 16381,
+        "time": 0.09546559974999998
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 32768,
+        "time": 0.08381439968999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 32765,
+        "time": 0.0977536009
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 65536,
+        "time": 0.10394560105999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 65533,
+        "time": 0.09715839993
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 131072,
+        "time": 0.11108160102999998
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 131069,
+        "time": 0.1361344003
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 262144,
+        "time": 0.12880639953
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 262141,
+        "time": 0.11512959958999998
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 524288,
+        "time": 0.17975679940000003
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 524285,
+        "time": 0.1614495971
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 1048576,
+        "time": 0.2007328017
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 1048573,
+        "time": 0.21642560079999998
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 2097152,
+        "time": 0.1942719981
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 2097149,
+        "time": 0.20537920299999995
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 4194304,
+        "time": 0.32504640230000004
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 4194301,
+        "time": 0.32316159599999994
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 8388608,
+        "time": 0.559580797
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 8388605,
+        "time": 0.5589184045000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 16777216,
+        "time": 3.685180783
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 16777213,
+        "time": 3.6830688
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 33554432,
+        "time": 7.8179743770000005
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 33554429,
+        "time": 7.818601607
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 67108864,
+        "time": 16.506505759999996
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 67108861,
+        "time": 16.508195090000005
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 134217728,
+        "time": 34.762250130000005
+    },
+    {
+        "operation": "scan",
+        "implementation": "naive",
+        "input_size": 134217725,
+        "time": 34.76191711
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 16,
+        "time": 0.09160000128
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 13,
+        "time": 0.09594559843
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 32,
+        "time": 0.10794239906
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 29,
+        "time": 0.08448640066999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 64,
+        "time": 0.10183679833
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 61,
+        "time": 0.12498239879999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 128,
+        "time": 0.08773759894000002
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 125,
+        "time": 0.17651199781
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 256,
+        "time": 0.11273279790999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 253,
+        "time": 0.15140480018
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 512,
+        "time": 0.15328000020000002
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 509,
+        "time": 0.15540160099
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 1024,
+        "time": 0.1757888012
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 1021,
+        "time": 0.1287103996
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 2048,
+        "time": 0.19697279997
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 2045,
+        "time": 0.16180160187
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 4096,
+        "time": 0.3186911985
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 4093,
+        "time": 0.186617604
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 8192,
+        "time": 0.17923519920000003
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 8189,
+        "time": 0.2133696005
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 16384,
+        "time": 0.19736960299999998
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 16381,
+        "time": 0.30214719619999997
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 32768,
+        "time": 0.330947201
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 32765,
+        "time": 0.2578656003
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 65536,
+        "time": 0.2784255951
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 65533,
+        "time": 0.2382143975
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 131072,
+        "time": 0.25891199849999996
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 131069,
+        "time": 0.23974400020000003
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 262144,
+        "time": 0.47313919689999995
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 262141,
+        "time": 0.5214911980999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 524288,
+        "time": 0.2494303988
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 524285,
+        "time": 0.2424511984
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 1048576,
+        "time": 0.30882879620000003
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 1048573,
+        "time": 0.25613119759999997
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 2097152,
+        "time": 0.33248960369999997
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 2097149,
+        "time": 0.3335808009
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 4194304,
+        "time": 0.405337599
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 4194301,
+        "time": 0.4363199979
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 8388608,
+        "time": 0.6022176025999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 8388605,
+        "time": 0.5778335990000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 16777216,
+        "time": 0.9064192056999998
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 16777213,
+        "time": 0.9025983930000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 33554432,
+        "time": 3.1401983509999996
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 33554429,
+        "time": 3.1271168240000002
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 67108864,
+        "time": 6.42243519
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 67108861,
+        "time": 6.411436843
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 134217728,
+        "time": 13.032940759999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient",
+        "input_size": 134217725,
+        "time": 13.015532870000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 16,
+        "time": 0.016774400140000003
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 13,
+        "time": 0.01680960015
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 32,
+        "time": 0.022912000020000003
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 29,
+        "time": 0.02389120051
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 64,
+        "time": 0.02816960039
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 61,
+        "time": 0.018041599910000004
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 128,
+        "time": 0.02915520016
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 125,
+        "time": 0.020166399980000003
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 256,
+        "time": 0.0197312
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 253,
+        "time": 0.026326399660000006
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 512,
+        "time": 0.023401600150000004
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 509,
+        "time": 0.02170880007
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 1024,
+        "time": 0.03136959971
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 1021,
+        "time": 0.032143999830000006
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 2048,
+        "time": 0.04942400044
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 2045,
+        "time": 0.03144320007
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 4096,
+        "time": 0.05921599921
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 4093,
+        "time": 0.04074880038
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 8192,
+        "time": 0.028803200270000006
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 8189,
+        "time": 0.0353248002
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 16384,
+        "time": 0.0542432001
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 16381,
+        "time": 0.039516800090000005
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 32768,
+        "time": 0.03502400052
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 32765,
+        "time": 0.05661119895000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 65536,
+        "time": 0.04257600007000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 65533,
+        "time": 0.03187520002
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 131072,
+        "time": 0.03140159939
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 131069,
+        "time": 0.04689599945999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 262144,
+        "time": 0.03357119970999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 262141,
+        "time": 0.0458432002
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 524288,
+        "time": 0.05233599991
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 524285,
+        "time": 0.045827199519999993
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 1048576,
+        "time": 0.0480736006
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 1048573,
+        "time": 0.04503359979
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 2097152,
+        "time": 0.05534399972
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 2097149,
+        "time": 0.05462400019999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 4194304,
+        "time": 0.07412160112999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 4194301,
+        "time": 0.07647680043999999
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 8388608,
+        "time": 0.114435201
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 8388605,
+        "time": 0.1118656003
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 16777216,
+        "time": 0.18965120000000002
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 16777213,
+        "time": 0.1896639975
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 33554432,
+        "time": 0.5722016038000001
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 33554429,
+        "time": 0.5712223946
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 67108864,
+        "time": 1.1539296169999997
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 67108861,
+        "time": 1.154291202
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 134217728,
+        "time": 2.316012813
+    },
+    {
+        "operation": "scan",
+        "implementation": "efficient_plus",
+        "input_size": 134217725,
+        "time": 2.3172320120000003
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 16,
+        "time": 0.0278495999
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 13,
+        "time": 0.031961599550000004
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 32,
+        "time": 0.031990399940000004
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 29,
+        "time": 0.04058240001
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 64,
+        "time": 0.044662399990000004
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 61,
+        "time": 0.027497600019999995
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 128,
+        "time": 0.035180799670000006
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 125,
+        "time": 0.03549760022
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 256,
+        "time": 0.021094400069999998
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 253,
+        "time": 0.047772799600000006
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 512,
+        "time": 0.0302335998
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 509,
+        "time": 0.03101119957
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 1024,
+        "time": 0.039052799709999995
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 1021,
+        "time": 0.038742399610000006
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 2048,
+        "time": 0.027734400139999997
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 2045,
+        "time": 0.02224000002
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 4096,
+        "time": 0.02301119956
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 4093,
+        "time": 0.024169599829999992
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 8192,
+        "time": 0.02102719992
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 8189,
+        "time": 0.021628799839999997
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 16384,
+        "time": 0.02471360044
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 16381,
+        "time": 0.02351680009
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 32768,
+        "time": 0.025039999949999996
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 32765,
+        "time": 0.022559999680000005
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 65536,
+        "time": 0.02583999989
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 65533,
+        "time": 0.021139200219999998
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 131072,
+        "time": 0.02293440011
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 131069,
+        "time": 0.02241599989
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 262144,
+        "time": 0.028640000340000006
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 262141,
+        "time": 0.029644800180000003
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 524288,
+        "time": 0.027737599989999993
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 524285,
+        "time": 0.030038399440000002
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 1048576,
+        "time": 0.03103039991
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 1048573,
+        "time": 0.03092800007
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 2097152,
+        "time": 0.036678399890000005
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 2097149,
+        "time": 0.03083839993
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 4194304,
+        "time": 0.041769599909999997
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 4194301,
+        "time": 0.043894399699999996
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 8388608,
+        "time": 0.050057599689999996
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 8388605,
+        "time": 0.050815999859999995
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 16777216,
+        "time": 0.0800863996
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 16777213,
+        "time": 0.09180160011999998
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 33554432,
+        "time": 0.2736607999
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 33554429,
+        "time": 0.27832959879999997
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 67108864,
+        "time": 0.5728832066
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 67108861,
+        "time": 0.5628224016
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 134217728,
+        "time": 1.16590079
+    },
+    {
+        "operation": "scan",
+        "implementation": "thrust",
+        "input_size": 134217725,
+        "time": 1.150540817
+    }
+]

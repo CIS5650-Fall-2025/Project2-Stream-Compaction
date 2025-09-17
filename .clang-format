@@ -1,0 +1,7 @@
+BasedOnStyle: LLVM
+
+BreakTemplateDeclarations: Yes
+ColumnLimit: 100
+FixNamespaceComments: false
+IndentWidth: 4
+NamespaceIndentation: All
