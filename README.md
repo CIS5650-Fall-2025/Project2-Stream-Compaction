@@ -81,60 +81,60 @@ The Work-Efficient scan improves on the Naive version by avoiding a lot of waste
 #### Thrust Scan  
 Thrust is by far the fastest method. Even with very large arrays like 2^23, it finishes in under 1 ms. It’s a library function that is highly optimized for the GPU. It seems to make very efficient use of memory and parallelism, so the runtime ends up being limited only by how fast data can be moved in and out of GPU memory. The math itself is so quick that memory bandwidth is the main bottleneck.
 
-## Test Output
+## Test Output (blocksize = 128, arrayssize = 2^23)
 
 ```
 ****************
 ** SCAN TESTS **
 ****************
-    [  27  18  49  22   1  45  28  29  35  31  40   1  36 ...  27   0 ]
+    [  43  33  42  12  32  37  32  13  10  20  37   6  17 ...   2   0 ]
 ==== cpu scan, power-of-two ====
-   elapsed time: 0.1091ms    (std::chrono Measured)
-    [   0  27  45  94 116 117 162 190 219 254 285 325 326 ... 1607668 1607695 ]
+   elapsed time: 13.384ms    (std::chrono Measured)
+    [   0  43  76 118 130 162 199 231 244 254 274 311 317 ... 205512735 205512737 ]
 ==== cpu scan, non-power-of-two ====
-   elapsed time: 0.1352ms    (std::chrono Measured)
-    [   0  27  45  94 116 117 162 190 219 254 285 325 326 ... 1607580 1607616 ]
+   elapsed time: 14.9413ms    (std::chrono Measured)
+    [   0  43  76 118 130 162 199 231 244 254 274 311 317 ... 205512673 205512693 ]
     passed
 ==== naive scan, power-of-two ====
-   elapsed time: 0.493056ms    (CUDA Measured)
+   elapsed time: 8.56035ms    (CUDA Measured)
     passed
 ==== naive scan, non-power-of-two ====
-   elapsed time: 0.388224ms    (CUDA Measured)
+   elapsed time: 8.88022ms    (CUDA Measured)
     passed
 ==== work-efficient scan, power-of-two ====
-   elapsed time: 0.781056ms    (CUDA Measured)
+   elapsed time: 2.5047ms    (CUDA Measured)
     passed
 ==== work-efficient scan, non-power-of-two ====
-   elapsed time: 1.94253ms    (CUDA Measured)
+   elapsed time: 2.1801ms    (CUDA Measured)
     passed
 ==== thrust scan, power-of-two ====
-   elapsed time: 0.084992ms    (CUDA Measured)
+   elapsed time: 0.925696ms    (CUDA Measured)
     passed
 ==== thrust scan, non-power-of-two ====
-   elapsed time: 0.076576ms    (CUDA Measured)
+   elapsed time: 1.0856ms    (CUDA Measured)
     passed
 
 *****************************
 ** STREAM COMPACTION TESTS **
 *****************************
-    [   1   2   3   0   1   1   2   1   1   1   2   3   2 ...   3   0 ]
+    [   1   3   2   2   2   3   2   1   2   2   1   2   1 ...   0   0 ]
 ==== cpu compact without scan, power-of-two ====
-   elapsed time: 0.1351ms    (std::chrono Measured)
-    [   1   2   3   1   1   2   1   1   1   2   3   2   1 ...   1   3 ]
+   elapsed time: 21.1336ms    (std::chrono Measured)
+    [   1   3   2   2   2   3   2   1   2   2   1   2   1 ...   1   1 ]
     passed
 ==== cpu compact without scan, non-power-of-two ====
-   elapsed time: 0.1345ms    (std::chrono Measured)
-    [   1   2   3   1   1   2   1   1   1   2   3   2   1 ...   3   3 ]
+   elapsed time: 20.2159ms    (std::chrono Measured)
+    [   1   3   2   2   2   3   2   1   2   2   1   2   1 ...   2   1 ]
     passed
 ==== cpu compact with scan ====
-   elapsed time: 0.3479ms    (std::chrono Measured)
-    [   1   2   3   1   1   2   1   1   1   2   3   2   1 ...   1   3 ]
+   elapsed time: 50.2771ms    (std::chrono Measured)
+    [   1   3   2   2   2   3   2   1   2   2   1   2   1 ...   1   1 ]
     passed
 ==== work-efficient compact, power-of-two ====
-   elapsed time: 0.866752ms    (CUDA Measured)
+   elapsed time: 11.0327ms    (CUDA Measured)
     passed
 ==== work-efficient compact, non-power-of-two ====
-   elapsed time: 0.733088ms    (CUDA Measured)
+   elapsed time: 5.73254ms    (CUDA Measured)
     passed
 
 ```
