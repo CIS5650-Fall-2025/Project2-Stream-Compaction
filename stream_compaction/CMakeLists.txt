@@ -1,9 +1,10 @@
 set(headers
-    "common.h"
-    "cpu.h"
-    "naive.h"
-    "efficient.h"
-    "thrust.h"
+    "common.cuh"
+    "cpu.cuh"
+    "naive.cuh"
+    "efficient.cuh"
+    "radix.cuh"
+    "thrust.cuh"
     )
 
 set(sources
@@ -11,6 +12,7 @@ set(sources
     "cpu.cu"
     "naive.cu"
     "efficient.cu"
+    "radix.cu"
     "thrust.cu"
     )
 
