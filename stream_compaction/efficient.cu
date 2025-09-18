@@ -2,6 +2,7 @@
 #include <cuda_runtime.h>
 #include "common.h"
 #include "efficient.h"
+#include <iostream>
 
 namespace StreamCompaction {
     namespace Efficient {
@@ -12,13 +13,75 @@ namespace StreamCompaction {
             return timer;
         }
 
+
+        int* dev_arr;
+        int *dev_arr2;
+        int* dev_bools;
+
+        __global__ void upsweepStep(int nc, int step, int* arr) {
+            unsigned long long int index = blockIdx.x * blockDim.x + threadIdx.x;
+
+            unsigned long long int indexRight = (index + 1) * step - 1;
+            if (indexRight >= nc) return;
+
+            unsigned long long int indexLeft = indexRight - step / 2;
+
+            arr[indexRight] = arr[indexLeft] + arr[indexRight];
+        }
+
+        __global__ void downsweepStep(int nc, int step, int* arr) {
+            unsigned long long int index = blockIdx.x * blockDim.x + threadIdx.x;
+
+            unsigned long long int indexRight = (index + 1) * step - 1;
+            if (indexRight >= nc) return;
+
+            unsigned long long int indexLeft = indexRight - step / 2;
+
+            int right = arr[indexRight];
+            arr[indexRight] += arr[indexLeft];
+            arr[indexLeft] = right;
+        }
+
         /**
          * Performs prefix-sum (aka scan) on idata, storing the result into odata.
          */
         void scan(int n, int *odata, const int *idata) {
+            int nc = 1 << ilog2ceil(n);
+
+            cudaMalloc((void**)&dev_arr, nc * sizeof(int));
+
+            cudaMemcpy(dev_arr, idata, n * sizeof(int), cudaMemcpyHostToDevice);
+            cudaMemset(dev_arr + n, 0, (nc - n) * sizeof(int));
+
+
             timer().startGpuTimer();
             // TODO
+
+
+
+			int blockSize = 256;
+
+
+            for (int step = 2; step <= nc; step <<= 1) {
+                int nBlocks = (nc / step + blockSize - 1) / blockSize;
+                upsweepStep<<<nBlocks, blockSize>>>(nc, step, dev_arr);
+            }
+
+			cudaMemset(dev_arr + nc - 1, 0, sizeof(int));
+
+            for (int step = nc; step >= 2; step >>= 1) {
+                int nBlocks = (nc / step + blockSize - 1) / blockSize;
+                downsweepStep<<<nBlocks, blockSize>>>(nc, step, dev_arr);
+            }
+
+
             timer().endGpuTimer();
+
+
+
+            cudaMemcpy(odata, dev_arr, n * sizeof(int), cudaMemcpyDeviceToHost);
+
+            cudaFree(dev_arr);
         }
 
         /**
@@ -31,10 +94,58 @@ namespace StreamCompaction {
          * @returns      The number of elements remaining after compaction.
          */
         int compact(int n, int *odata, const int *idata) {
+            if (n == 0) return 0;
+
+
+            int nc = 1 << ilog2ceil(n);
+
+            cudaMalloc((void**)&dev_arr, nc * sizeof(int));
+            cudaMalloc((void**)&dev_arr2, n * sizeof(int));
+            cudaMalloc((void**)&dev_bools, nc * sizeof(int));
+
+
+            int blockSize = 256;
+            int nBlocksOuter = (nc + blockSize - 1) / blockSize;
+
+
+            cudaMemcpy(dev_arr, idata, n * sizeof(int), cudaMemcpyHostToDevice);
+            cudaMemset(dev_arr + n, 0, (nc - n) * sizeof(int));
+
+
             timer().startGpuTimer();
-            // TODO
+
+            Common::kernMapToBoolean<<<nBlocksOuter, blockSize>>>(nc, dev_bools, dev_arr);
+
+            for (int step = 2; step <= nc; step <<= 1) {
+                int nBlocks = (nc / step + blockSize - 1) / blockSize;
+                upsweepStep<<<nBlocks, blockSize>>>(nc, step, dev_bools);
+            }
+
+            cudaMemset(dev_bools + nc - 1, 0, sizeof(int));
+
+            for (int step = nc; step >= 2; step >>= 1) {
+                int nBlocks = (nc / step + blockSize - 1) / blockSize;
+                downsweepStep<<<nBlocks, blockSize>>>(nc, step, dev_bools);
+            }
+
+            Common::kernScatter<<<nBlocksOuter, blockSize>>>(n, dev_arr2, dev_arr, NULL, dev_bools);
+
+
             timer().endGpuTimer();
-            return -1;
+
+
+
+            int nFinal;
+            cudaMemcpy(&nFinal, dev_bools + nc - 1, sizeof(int), cudaMemcpyDeviceToHost);
+
+            cudaMemcpy(odata, dev_arr2, nFinal * sizeof(int), cudaMemcpyDeviceToHost);
+
+
+            cudaFree(dev_arr);
+            cudaFree(dev_arr2);
+            cudaFree(dev_bools);
+
+            return nFinal;
         }
     }
 }
