@@ -30,6 +30,12 @@ inline int ilog2ceil(int x) {
     return x == 1 ? 0 : ilog2(x - 1) + 1;
 }
 
+template <class T>
+T divUp(T size, T div)
+{
+    return (size + div - 1) / div;
+}
+
 namespace StreamCompaction {
     namespace Common {
         __global__ void kernMapToBoolean(int n, int *bools, const int *idata);
@@ -37,6 +43,7 @@ namespace StreamCompaction {
         __global__ void kernScatter(int n, int *odata,
                 const int *idata, const int *bools, const int *indices);
 
+        void testKernMapToBoolean(int n, int* oData, const int* idata);
         /**
         * This class is used for timing the performance
         * Uncopyable and unmovable
