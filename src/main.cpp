@@ -11,9 +11,12 @@
 #include <stream_compaction/naive.h>
 #include <stream_compaction/efficient.h>
 #include <stream_compaction/thrust.h>
+#include <stream_compaction/radix.h>
 #include "testing_helpers.hpp"
 
-const int SIZE = 1 << 8; // feel free to change the size of array
+//Xiaonan
+
+const int SIZE = 1 << 22; // feel free to change the size of array
 const int NPOT = SIZE - 3; // Non-Power-Of-Two
 int *a = new int[SIZE];
 int *b = new int[SIZE];
@@ -22,18 +25,20 @@ int *c = new int[SIZE];
 int main(int argc, char* argv[]) {
     // Scan tests
 
-    printf("\n");
-    printf("****************\n");
-    printf("** SCAN TESTS **\n");
-    printf("****************\n");
+    //printf("\n");
+    //printf("****************\n");
+    //printf("** SCAN TESTS **\n");
+    //printf("****************\n");
 
     genArray(SIZE - 1, a, 50);  // Leave a 0 at the end to test that edge case
     a[SIZE - 1] = 0;
     printArray(SIZE, a, true);
 
-    // initialize b using StreamCompaction::CPU::scan you implement
-    // We use b for further comparison. Make sure your StreamCompaction::CPU::scan is correct.
-    // At first all cases passed because b && c are all zeroes.
+	//printDesc("The calcualtion is " + paddedN / (1 << (d + 1)));
+
+    //// initialize b using StreamCompaction::CPU::scan you implement
+    //// We use b for further comparison. Make sure your StreamCompaction::CPU::scan is correct.
+    //// At first all cases passed because b && c are all zeroes.
     zeroArray(SIZE, b);
     printDesc("cpu scan, power-of-two");
     StreamCompaction::CPU::scan(SIZE, b, a);
@@ -65,6 +70,7 @@ int main(int argc, char* argv[]) {
     StreamCompaction::Naive::scan(NPOT, c, a);
     printElapsedTime(StreamCompaction::Naive::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
     //printArray(SIZE, c, true);
+
     printCmpResult(NPOT, b, c);
 
     zeroArray(SIZE, c);
@@ -72,6 +78,9 @@ int main(int argc, char* argv[]) {
     StreamCompaction::Efficient::scan(SIZE, c, a);
     printElapsedTime(StreamCompaction::Efficient::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
     //printArray(SIZE, c, true);
+    printArray(SIZE, b, true);
+    printArray(SIZE, c, true);
+
     printCmpResult(SIZE, b, c);
 
     zeroArray(SIZE, c);
@@ -79,6 +88,10 @@ int main(int argc, char* argv[]) {
     StreamCompaction::Efficient::scan(NPOT, c, a);
     printElapsedTime(StreamCompaction::Efficient::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
     //printArray(NPOT, c, true);
+
+    printArray(SIZE, b, true);
+    printArray(SIZE, c, true);
+
     printCmpResult(NPOT, b, c);
 
     zeroArray(SIZE, c);
@@ -147,7 +160,41 @@ int main(int argc, char* argv[]) {
     //printArray(count, c, true);
     printCmpLenResult(count, expectedNPOT, b, c);
 
-    system("pause"); // stop Win32 console from closing on exit
+    printf("\n");
+    printf("*****************************\n");
+    printf("** RADIX TESTS **\n");
+    printf("*****************************\n");
+
+    genArray(SIZE, a, 1000); // Generate a new array with a larger range of numbers
+    printArray(SIZE, a, true);
+
+    memcpy(b, a, SIZE * sizeof(int)); // Copy a into b
+    printDesc("cpu sort (std::sort), power-of-two");
+    auto start_time = std::chrono::high_resolution_clock::now();
+    std::sort(b, b + SIZE); // Sort b to create the correct reference answer
+    auto end_time = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double, std::milli> elapsed = end_time - start_time;
+    printf("    elapsed time: %.4fms    (std::chrono Measured)\n", elapsed.count());
+    printArray(SIZE, b, true);
+
+    zeroArray(SIZE, c);
+    printDesc("radix sort, power-of-two");
+    StreamCompaction::Radix::sort(SIZE, c, a);
+    printElapsedTime(StreamCompaction::Radix::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
+    printCmpResult(SIZE, b, c);
+
+    memcpy(b, a, NPOT * sizeof(int));
+    std::sort(b, b + NPOT);
+
+
+    zeroArray(SIZE, c);
+    printDesc("radix sort, non-power-of-two");
+    StreamCompaction::Radix::sort(NPOT, c, a);
+    printElapsedTime(StreamCompaction::Radix::timer().getGpuElapsedTimeForPreviousOperation(), "(CUDA Measured)");
+    printCmpResult(NPOT, b, c);
+
+
+    system("pause");
     delete[] a;
     delete[] b;
     delete[] c;
