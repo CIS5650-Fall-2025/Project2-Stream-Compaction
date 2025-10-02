@@ -13,6 +13,19 @@
 #define FILENAME (strrchr(__FILE__, '/') ? strrchr(__FILE__, '/') + 1 : __FILE__)
 #define checkCUDAError(msg) checkCUDAErrorFn(msg, FILENAME, __LINE__)
 
+#define CALCULATE_TID(tid) int tid = threadIdx.x + (blockIdx.x * blockDim.x)
+
+#define CALCULATE_TID_AUTO CALCULATE_TID(tid)
+
+extern int blockSize;
+#define BLOCK_SIZE blockSize
+
+#define CALCULATE_BLOCK_THREAD_SIZE(n, block_size, blocks_per_grid, threads_per_block) \
+int threads_per_block = block_size; \
+int blocks_per_grid = (n + threads_per_block - 1) / threads_per_block
+
+#define CALCULATE_BLOCK_THREAD_SIZE_AUTO(n, BLOCK_SIZE) CALCULATE_BLOCK_THREAD_SIZE(n, BLOCK_SIZE, blocksPerGrid, threadsPerBlock)
+
 /**
  * Check for CUDA errors; print and exit if there was a problem.
  */
