@@ -1,10 +1,6 @@
-**University of Pennsylvania, CIS 5650: GPU Programming and Architecture, Project 2**
-
-* Yannick Gachnang
-  * [LinkedIn](https://www.linkedin.com/in/yannickga/)
 * Tested on: Windows 10, EPYC 9354 @ 3.25GHz, 16GB RAM, RTX 2000 Ada 23GB VRAM
 
-Project 2 Stream Compaction
+Stream Compaction
 ====================
 
 This project implements stream compaction in CUDA using different versions of prefix sum (scan). The implementations include a CPU baseline, a naive GPU scan, a work-efficient GPU scan with compaction, and Thrust’s built-in scan. Additionally, I implemented radix sort as an extra credit feature.
