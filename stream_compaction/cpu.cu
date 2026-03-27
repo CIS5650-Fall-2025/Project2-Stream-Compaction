@@ -20,6 +20,11 @@ namespace StreamCompaction {
         void scan(int n, int *odata, const int *idata) {
             timer().startCpuTimer();
             // TODO
+            int sum = 0;
+            for (int i = 0; i < n; i++) {
+                odata[i] = sum;
+                sum += idata[i];
+            }
             timer().endCpuTimer();
         }
 
@@ -31,8 +36,15 @@ namespace StreamCompaction {
         int compactWithoutScan(int n, int *odata, const int *idata) {
             timer().startCpuTimer();
             // TODO
+            int write = 0;
+            for (int i = 0; i < n; i++) {
+                if (idata[i] != 0) {
+                    odata[write] = idata[i];
+                    write += 1;
+                }
+            }
             timer().endCpuTimer();
-            return -1;
+            return write;
         }
 
         /**
@@ -41,10 +53,40 @@ namespace StreamCompaction {
          * @returns the number of elements remaining after compaction.
          */
         int compactWithScan(int n, int *odata, const int *idata) {
+           
+            if (n == 0) return 0;
+            int* flags = new int[n];
+            int* indices = new int[n];
+
             timer().startCpuTimer();
-            // TODO
+            timer().startCpuSubTimer("map");
+            for (int i = 0; i < n; i++) {
+                flags[i] = (idata[i] != 0) ? 1 : 0;
+            }
+            timer().endCpuSubTimer();
+            timer().startCpuSubTimer("scan");
+            { //Inline scan
+                int sum = 0;
+                for (int i = 0; i < n; i++) {
+                    indices[i] = sum;
+                    sum += flags[i];
+                }
+            }
+            timer().endCpuSubTimer();
+            timer().startCpuSubTimer("scatter");
+            for (int i = 0; i < n; i++) {
+                if (flags[i] == 1) {
+                    odata[indices[i]] = idata[i];
+                }
+            }
+            timer().endCpuSubTimer();
+            int count = (n == 0) ? 0 : indices[n - 1] + flags[n - 1];
             timer().endCpuTimer();
-            return -1;
+
+            delete[] flags;
+            delete[] indices;
+            
+            return count;
         }
     }
 }
