@@ -2,12 +2,19 @@
 
 #include "common.h"
 
-namespace StreamCompaction {
-    namespace Efficient {
-        StreamCompaction::Common::PerformanceTimer& timer();
+namespace stream_compaction::efficient
+{
+common::PerformanceTimer& get_timer();
 
-        void scan(int n, int *odata, const int *idata);
+__global__ void kernel_efficient_up_sweep(int padded_n, int stride, int prev_stride, int* scan);
 
-        int compact(int n, int *odata, const int *idata);
-    }
-}
+__global__ void kernel_efficient_down_sweep(int padded_n, int stride,
+                                            int next_stride,  // next_stride == (stride / 2)
+                                            int* scan);
+
+void scan(int n, int block_size, int* dev_scan);
+
+void scan_wrapper(int n, const int* idata, int* odata);
+
+int compact(int n, const int* idata, int* odata);
+}  // namespace stream_compaction::efficient

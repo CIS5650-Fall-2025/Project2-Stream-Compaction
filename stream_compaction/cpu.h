@@ -2,14 +2,13 @@
 
 #include "common.h"
 
-namespace StreamCompaction {
-    namespace CPU {
-        StreamCompaction::Common::PerformanceTimer& timer();
+namespace stream_compaction::cpu
+{
+stream_compaction::common::PerformanceTimer& get_timer();
 
-        void scan(int n, int *odata, const int *idata);
+void scan(int n, const int* idata, int* odata);
 
-        int compactWithoutScan(int n, int *odata, const int *idata);
+int compact_without_scan(int n, const int* idata, int* odata);
 
-        int compactWithScan(int n, int *odata, const int *idata);
-    }
-}
+int compact_with_scan(int n, const int* idata, int* odata);
+}  // namespace stream_compaction::cpu
