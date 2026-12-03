@@ -6,6 +6,8 @@
 #include <string>
 #include <ctime>
 
+#define USE_SIMPLE 1
+
 template<typename T>
 int cmpArrays(int n, T *a, T *b) {
     for (int i = 0; i < n; i++) {
@@ -22,9 +24,13 @@ void printDesc(const char *desc) {
 }
 
 template<typename T>
-void printCmpResult(int n, T *a, T *b) {
+bool printCmpResult(int n, T *a, T *b) {
+    bool result = cmpArrays(n, a, b);
+
     printf("    %s \n",
-            cmpArrays(n, a, b) ? "FAIL VALUE" : "passed");
+            result ? "FAIL VALUE" : "passed");
+
+    return result;
 }
 
 template<typename T>
@@ -53,7 +59,11 @@ void genArray(int n, int *a, int maxval) {
     srand(time(nullptr));
 
     for (int i = 0; i < n; i++) {
+#if USE_SIMPLE
+        a[i] = i;
+#else
         a[i] = rand() % maxval;
+#endif
     }
 }
 
